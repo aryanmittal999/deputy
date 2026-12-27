@@ -29,14 +29,7 @@ An agent reads web pages, file names and results. Some of that text can be writt
 
 Before reading anything, the model must say what the task needs: which tools, which websites, which folders. Code locks that plan. After outside text has been read, an action outside the plan is not run until you approve it.
 
-```mermaid
-flowchart LR
-    R[Your request] --> P[Plan is locked]
-    P --> O[Model reads a page]
-    O --> A{Next action inside the plan?}
-    A -- yes --> N[Usual rules]
-    A -- no --> Q[Ask you first]
-```
+![How the scope lock works: the plan is locked before anything is read, and an action outside the plan asks you first](docs/scope-lock.svg)
 
 The usual rules still apply: sending and deleting always ask, listed apps and sites are always refused, and pay buttons are never clicked. [How it works, step by step](docs/how-it-works.md).
 
