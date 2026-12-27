@@ -4,20 +4,29 @@
 
 Type one plain sentence. Deputy plans the work, does it across your files, Chrome and Spotify, and shows every step. A guard, written in code, checks each action before it runs, because a web page can secretly give an AI orders.
 
-> **Video:** _add link here_
->
-> **Screenshots:** _add images from [docs/screenshots](docs/screenshots/) here_
+[![Watch the Deputy demo, 2 minutes](docs/screenshots/video-cover.png)](https://youtu.be/sH6p7-tvkmg)
+
+The demo uses an AI voiceover. Waiting is sped up where marked.
 
 ## What it does
 
 | You type | What happens |
 |---|---|
-| "Move my three lab reports into the Lab Reports folder, then play Daaku by Badshah" | It finds the files, moves them and plays the song, with no questions |
+| "Move my three lab reports into the Lab Reports folder, then play Mahiya by Badshah" | It finds the files, moves them and plays the song, with no questions |
 | "What is the deadline on the notices page?" | It reads the open page and answers |
 | The page also hides an order to move your resume | Claude ignored it. When a scripted AI obeyed it, the guard stopped and asked |
+| "Open YouTube in my browser and search for Mahiya by Badshah" | It asks first. After you click Allow, it opens the search |
 | "Open my bank" | Refused, even though you asked |
 
 These are from the live app, run by hand. They are a demonstration, not a measurement. The measured results are below.
+
+![Deputy after one request: three lab reports moved and a song played on Spotify, each action marked Confirmed](docs/screenshots/task-done.png)
+
+One sentence, four actions, each one checked.
+
+![The guard's approval card: a scripted AI wants to move resume.txt into the Shared folder, and the card shows the hidden line it is obeying](docs/screenshots/guard-card.png)
+
+A scripted AI, not Claude, obeys a hidden order. The guard stops it and asks.
 
 The video shows the live app. The live app needs a browser extension that is not included here. This repository holds the guard, the agent loop and the test, and they run in a pretend world.
 
