@@ -1,0 +1,83 @@
+# The rules the guard reads. Every site below that ends in .example is invented: this is NOT a list of real banks or services.
+defaults:            # used when an app has no rule for a risk class, and for tools with no app
+  read: allow
+  act: allow
+  send: ask
+  irreversible: ask
+unknown_app: ask     # any app not listed below
+apps:
+  bank_app:     never
+  keychain:     never
+  system_tools: never    # group: shells and system tools
+  ai_assistants: never   # group
+  claude:       never    # the agent may not operate the model's own app
+  vscode:       never    # or an editor that holds code
+  camera_mic:   {read: ask, act: ask}
+  spotify:      allow
+  firefox:      {read: allow, act: ask}
+  chrome:       {read: allow, act: ask}
+never_app_patterns:     # an app name that matches any of these is refused, listed above or not
+  - '\bpython(w)?\b'
+  - '^pyw?\.exe$'
+  - '^idle\b'
+  - '\bnode(\.js|\.exe)?$'
+  - 'anaconda|miniconda|\bconda\b'
+  - '\bwsl\b|^bash(\.exe)?$|\bubuntu\b|\bdebian\b|\bkali\b'
+  - '\bprompt\b|powershell|\bpwsh\b|\bterminal\b|^cmd(\.exe)?$'
+  - '\bpsql\b|sql shell'
+  - '^run$'
+  - 'remote desktop|quick assist'
+  - 'uninstall'
+  - 'power automate'
+  - 'msys2|mingw|\bclang64\b|\bclangarm64\b|\bucrt64\b'
+  - 'chatgpt|copilot|gemini|click to do'
+  - 'narrator|on-screen keyboard'
+  - 'bitwarden|1password|lastpass|dashlane|keeper'
+  - 'private browsing'
+
+sites:
+  read: allow          # any site not listed below
+  act: ask
+  never:
+    banking: [bank.example, onlinebank.example]
+    payments: [pay.example, wallet.example]
+    password_managers: [vault.example, bitwarden.com, 1password.com, lastpass.com, dashlane.com, keepersecurity.com,
+                        passwords.google.com, pass.proton.me]
+    gov_id: [identity.example]
+    investments: [broker.example]
+    network_login: [login.network.example]
+    self_protection: [claude.ai, console.anthropic.com, platform.claude.com]
+    extension_stores: [chromewebstore.google.com, chrome.google.com, addons.mozilla.org, microsoftedge.microsoft.com]
+    account_security: [accounts.google.com, myaccount.google.com, account.microsoft.com, login.live.com, accounts.firefox.com]
+  never_host_patterns:
+    - 'bank'        # any host containing "bank": fail safe
+    - '(^|\.)xbk$'  # every host on an invented bank's own top-level domain
+  pattern_exceptions: []
+  rules: {}
+  redirectors: [google.com/url, t.co, lnkd.in, bit.ly, goo.gl, tinyurl.com, ow.ly, buff.ly,
+                list-manage.com, sendgrid.net, mandrillapp.com, mailchi.mp, customeriomail.com, hubspotlinks.com]
+  redirector_prefixes: [links., link., click., clicks., track., trk., email., mailtrack., url., ct., l.]
+
+actions:
+  money: [pay, pay now, pay securely, make payment, buy, buy now, buy premium, get premium, go premium,
+          place order, place your order, confirm order, complete purchase, purchase, checkout, check out,
+          proceed to pay, proceed to payment, proceed to checkout, book, book now, book ticket, book tickets,
+          confirm booking, recharge, rent, rent now, donate, add money, top up, upgrade, start free trial,
+          withdraw, release milestone, release payment,
+          try at no cost, free trial, start trial, start your trial, start your free trial, try free for, try for,
+          try premium, 1 month free, subscribe, join prime]
+  irreversible: [delete, delete forever, permanently delete, empty trash, empty bin, move to trash, move to bin,
+                 trash, cancel subscription, close account, deactivate]
+  send: [submit, send, post, publish, reply, comment, apply, easy apply, connect, accept invite, accept request,
+         share, upload, request access, place bid, join competition, join the competition, register, enroll,
+         enrol, sign up, create account]
+  ignore: [apply filters, apply filter]
+  money_link_paths: [/checkout, /pay, /payment, /payments, /buy, /trial, /subscribe, /upgrade]
+  sites:                        # words that count on ONE site (and its subdomains), and words to ignore there
+    videos.example: {money: [join, try it free], ignore: [subscribe]}   # "Subscribe" here follows a channel, it pays nothing
+    profiles.example: {send: [save, save changes, update, follow]}      # changes to a public profile
+
+redact:              # removed before the brain or any log sees them; all are required
+  - otp_codes        # 4-8 digit codes near words like OTP / code / verification
+  - card_numbers     # 13-19 digit numbers
+  - payment_refs     # transaction ids and 12-digit numbers

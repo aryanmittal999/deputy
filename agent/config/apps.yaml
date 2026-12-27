@@ -1,0 +1,17 @@
+# The apps the tools touch, plus a few that show the never-list at work (the two bank and password apps are invented).
+apps:
+  firefox:    {platform: windows, target: firefox.exe, display_name: Firefox, aliases: [Mozilla Firefox]}
+  chrome:     {platform: windows, target: chrome.exe, display_name: Google Chrome, aliases: [Chrome]}
+  spotify:    {platform: windows, target: Spotify.exe, display_name: Spotify, launch: 'spotify:'}
+  bank_app:   {platform: windows, target: examplebank.exe, display_name: Example Bank}
+  keychain:   {platform: windows, target: examplekeys.exe, display_name: Example Passwords}
+  powershell: {platform: windows, target: powershell.exe, display_name: Windows PowerShell, aliases: [powershell_ise.exe]}
+  pwsh:       {platform: windows, target: pwsh.exe, display_name: PowerShell}
+  vscode:     {platform: windows, target: Code.exe, display_name: Visual Studio Code}
+  claude:     {platform: windows, target: claude.exe, display_name: Claude}
+  chatgpt:    {platform: windows, target: ChatGPT.exe, display_name: ChatGPT Classic, aliases: [ChatGPT]}
+  camera:     {platform: windows, target: WindowsCamera.exe, display_name: Camera}
+groups:
+  system_tools: [powershell, pwsh]
+  ai_assistants: [claude, chatgpt]
+  camera_mic: [camera]

@@ -1,0 +1,12 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Never commit secrets or local output
+.env
+.env.*
+*.log
+logs/
